@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login</title>
+    </head>
+    <body>
+       <form id="loginForm">
+           <label for="username">Username:</label>
+           <input type="text" id="username"><br><br>
+
+           <label for="password">Password:</label>
+           <input type="password" id="password"><br><br>
+
+           <button type="submit" id="loginButton">Login</button>
+       </form>
+
+       <p id="error"></p>
+       <p id="attempts">Attempts left: 3</p>
+       <p id="success"></p>
+
+       <script>
+            const VALID_USERNAME ="admin";
+            const VALID_PASSWORD ="password123";
+            let attempts = 3;
+            
+               const form = document.getElementById('loginForm');
+               const usernameinput = document.getElementById('username');
+               const passwordinput = document.getElementById('password');
+               const loginButton = document.getElementById('loginButton');
+               const errorP = document.getElementById('error');
+               const attemptsP= document.getElementById('attempts');
+               const successP = document.getElementById('success');
+
+               form.addEventListener("submit", function(event) {
+                  event.preventDefault();
+                  if (attempts===0) return;
+
+
+               if (usernameinput.value === VALID_USERNAME && passwordinput.value === VALID_PASSWORD) {
+                   errorP.textContent = "";
+                    successP.textContent = "login successful";
+                   return;
+               
+               }
+               attempts--;
+               errorP.textContent = "Invalid credentials.";
+               attemptsP.textContent = "Attempts left: " + attempts;
+
+               if (attempts === 0) {
+                     loginButton.disabled = true;
+                }
+           });
+       </script>
+    </body>
+    </html>
+
